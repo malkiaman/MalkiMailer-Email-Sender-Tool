@@ -123,44 +123,10 @@ Logic in each script may vary; inspect the rotation implementation in `emails_ro
 - **Gmail limits** — Reduce `BATCH_SIZE`, increase `DELAY_SECONDS`, or add more accounts.
 - **Excel issues** — Use `.xlsx` files (openpyxl is used). Make sure the recipients file contains a valid email column.
 
-## Safety and best practices
-
-- Only send to recipients who opted in. Respect anti-spam laws and provider policies.
-- Never commit plain-text credentials. Use environment variables or a secrets manager.
-- Test with a small subset before sending large batches.
-
-## Next steps (suggested)
-
-- Add a `requirements.txt` generated from imports.
-- Add a `.env.example` file (no secrets) and optionally integrate `python-dotenv`.
-- Add small unit tests for parsing/logging behavior.
-- Add a LICENSE file (MIT is a common choice).
-
 ## Contributing
 
 Contributions welcome. Open issues describing bugs or feature requests, and submit PRs with tests where appropriate.
 
-## License
-
-Add a `LICENSE` file to specify terms (not included by default).
-
----
-
-If you want, I can also:
-
-- create `.env.example` for the repo
-- generate a `requirements.txt` by scanning imports
-- extract per-script usage/help text into this README
-
-Tell me which one you'd like next.
-
-## Future improvements
-
-- Add HTML template support
-- Include attachments and images
-- Add custom email personalization (e.g., Dear [Name])
-- Create a GUI version using Tkinter or PyQt
-- Add error-specific retry mechanism
 
 ## Author
 
@@ -169,3 +135,4 @@ Tell me which one you'd like next.
 - Version: 1.0.0
 - License: Personal / Non-commercial Use (add a `LICENSE` file to clarify)
 - Languages used: Python, pandas, openpyxl
+

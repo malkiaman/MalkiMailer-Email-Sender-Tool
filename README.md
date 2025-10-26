@@ -14,8 +14,6 @@ Lightweight Python scripts for sending batch emails and rotating between multipl
 - [Logs](#logs)
 - [Rotation behavior](#rotation-behavior)
 - [Troubleshooting](#troubleshooting)
-- [Next steps](#next-steps-suggested)
-- [Future improvements](#future-improvements)
 - [Author](#author)
 
 ## Overview
@@ -35,18 +33,15 @@ MalkiMailer automates batch email sending and rotates accounts to reduce the cha
 
 1. Create and activate a virtual environment:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
 
-2. Install dependencies (add packages to `requirements.txt` if you maintain one):
+
+1. Install dependencies:
 
 ```powershell
 pip install pandas openpyxl
 ```
 
-3. Set environment variables for the SMTP account(s) used by your script (example):
+2. Set environment variables for the SMTP account(s) used by your script (example):
 
 ```powershell
 # per-session example (do not store secrets in repo)
@@ -64,11 +59,7 @@ $env:DELAY_SECONDS = "1"
 
 ```powershell
 python .\emails_sender_1.py
-# or
-python .\emails_sender.py
 ```
-
-If scripts accept CLI args, check the top of the file for usage or run `--help` if `argparse` is used.
 
 ## Configuration
 
@@ -80,23 +71,6 @@ These scripts commonly use environment variables or simple constants inside the 
 - `BATCH_SIZE` — Number of messages per account before rotating
 - `DELAY_SECONDS` — Delay between sends or batches
 - `LOG_FILE` — Path to `send_log.csv` (defaults used in repo)
-
-Consider creating a `.env.example` (do NOT commit real secrets) and use `python-dotenv` if you want nicer env handling.
-
-## Scripts (at project root)
-
-Short descriptions for each script (open the file to read full behavior and options):
-
-- `batch_emails.py` — Batch sender that reads an Excel file, groups recipients into batches (1 To + BCCs), and rotates through configured sender accounts.
-- `batches_emails_time.py` — Timed batch sender with per-batch delays and basic progress output; useful when spacing batches to respect rate limits.
-- `emails_rotate.py` — Per-message rotation script: sends messages one-by-one with short delays and rotates sender accounts after configured batch sizes.
-- `emails_sender.py` — Primary/alternate sender (check top-of-file for specific config or CLI args); typically the main entrypoint in some workflows.
-- `emails_sender_1.py` — Alternate sender implementation; may contain variant behavior or parameters for different sending patterns.
-- `rotate_send_one.py` — A rotation strategy implementation (variant 1); inspects recipient list and rotates senders per configured rules.
-- `rotate_send_two.py` — Another rotation strategy (variant 2) with slightly different timing or batching.
-- `rotate_send_with_batch_counter.py` — Rotation that tracks batch counters and may persist position between runs for resumability.
-
-Open each script to confirm how it expects configuration (environment variables vs CLI args) and any additional dependencies.
 
 ## Logs
 
@@ -135,4 +109,5 @@ Contributions welcome. Open issues describing bugs or feature requests, and subm
 - Version: 1.0.0
 - License: Personal / Non-commercial Use (add a `LICENSE` file to clarify)
 - Languages used: Python, pandas, openpyxl
+
 
